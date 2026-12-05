@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "portfolio",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["/private/tmp/claude-501/-Users-sjatin--claude-spares-spare-QiPnEq/582627e2-6faa-4a0a-b82c-72d70c035957/scratchpad/serve.js", "/Users/sjatin/Desktop/portfolio", "5173"],
+      "port": 5173
+    }
+  ]
+}

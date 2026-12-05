@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JATIN — Digital Portfolio</title>
+  <meta name="description"
+    content="Personal portfolio of Jatin. Turning creative ideas into impactful visuals and high-quality web experiences.">
+
+  <!-- Preconnect and Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=4.0">
+  <style id="circularTransitionStyles">
+    /* ==========================================================================
+       DEDICATED TWO-STAGE CIRCULAR WIPE TRANSITION (BLACK -> WHITE REVEAL)
+       1. Black circle expands from center (0.60s) to cover viewport.
+       2. White circle expands from center (0.65s) replacing black overlay.
+       3. Second page revealed underneath as white circle covers screen.
+       Total duration: ~1.25s (1.2–1.5s range).
+       ========================================================================== */
+
+    .page-transition-overlay,
+    .page-circular-overlay {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      z-index: 9999999 !important;
+      pointer-events: none !important;
+      visibility: hidden !important;
+      opacity: 1 !important;
+      overflow: hidden !important;
+    }
+
+    .page-transition-overlay.active,
+    .page-transition-overlay.is-active,
+    .page-circular-overlay.active,
+    .page-circular-overlay.is-active {
+      visibility: visible !important;
+      pointer-events: auto !important;
+    }
+
+    .circle-layer,
+    .circular-layer-black,
+    .circular-layer-white {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      pointer-events: none !important;
+      clip-path: circle(0% at 50% 50%) !important;
+      will-change: clip-path !important;
+    }
+
+    .circle-black,
+    .circular-layer-black {
+      background-color: #000000 !important;
+      z-index: 1 !important;
+    }
+
+    .circle-white,
+    .circular-layer-white {
+      background-color: #FFFFFF !important;
+      z-index: 2 !important;
+    }
+
+    /* Stage 1: Solid pure black circle expands smoothly from exact center to cover screen */
+    .page-transition-overlay.anim-black .circle-black,
+    .page-circular-overlay.stage-black .circular-layer-black,
+    .page-transition-overlay.stage-black .circle-black,
+    .page-circular-overlay.anim-black .circular-layer-black {
+      animation: expandCircleBlack 0.60s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+    }
+
+    /* Stage 2: Solid pure white circle expands smoothly from exact center over black */
+    .page-transition-overlay.anim-white .circle-black,
+    .page-circular-overlay.stage-white .circular-layer-black,
+    .page-transition-overlay.stage-white .circle-black,
+    .page-circular-overlay.anim-white .circular-layer-black {
+      clip-path: circle(150% at 50% 50%) !important;
+    }
+
+    .page-transition-overlay.anim-white .circle-white,
+    .page-circular-overlay.stage-white .circular-layer-white,
+    .page-transition-overlay.stage-white .circle-white,
+    .page-circular-overlay.anim-white .circular-layer-white {
+      animation: expandCircleWhite 0.65s cubic-bezier(0.25, 1, 0.35, 1) forwards !important;
+    }
+
+    /* As white circle reaches coverage, dissolve overlay cleanly into the second page */
+    .page-transition-overlay.anim-fade-out,
+    .page-circular-overlay.fade-finish {
+      opacity: 0 !important;
+      transition: opacity 0.22s ease-out !important;
+    }
+
+    @keyframes expandCircleBlack {
+      0% {
+        clip-path: circle(0% at 50% 50%);
+      }
+      100% {
+        clip-path: circle(150% at 50% 50%);
+      }
+    }
+
+    @keyframes expandCircleWhite {
+      0% {
+        clip-path: circle(0% at 50% 50%);
+      }
+      100% {
+        clip-path: circle(150% at 50% 50%);
+      }
+    }
+
+    /* Second Page Heading & Content Stagger Entrance */
+    .services-stage.reveal-stagger .section-badge {
+      animation: sectionElementRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both !important;
+    }
+    .services-stage.reveal-stagger .services-headline {
+      animation: sectionElementRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both !important;
+    }
+    .services-stage.reveal-stagger .services-lead-text {
+      animation: sectionElementRise 0.70s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both !important;
+    }
+    .services-stage.reveal-stagger .cards-stack-container {
+      animation: sectionElementRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both !important;
+    }
+
+    .hero-stage.reveal-stagger .hero-name {
+      animation: sectionElementRise 0.70s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both !important;
+    }
+    .hero-stage.reveal-stagger .headline-block {
+      animation: sectionElementRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both !important;
+    }
+    .hero-stage.reveal-stagger .bottom-left-desc {
+      animation: sectionElementRise 0.70s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both !important;
+    }
+
+    .site-footer.reveal-stagger .footer-label {
+      animation: sectionElementRise 0.60s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both !important;
+    }
+    .site-footer.reveal-stagger .footer-headline {
+      animation: sectionElementRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both !important;
+    }
+    .site-footer.reveal-stagger .footer-cta-row {
+      animation: sectionElementRise 0.70s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both !important;
+    }
+
+    @keyframes sectionElementRise {
+      0% { opacity: 0; transform: translate3d(0, 26px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+  </style>
+</head>
+
+<body class="glass-intro-active">
+  <!-- Cinematic Glass-Shattering Intro Overlay -->
+  <div id="glassIntroOverlay" class="glass-intro-overlay" aria-hidden="true">
+    <div id="glassGlossyTexture" class="glass-glossy-texture"></div>
+    <div id="glassAmbientReflect" class="glass-ambient-reflect"></div>
+    <div id="glassFlash" class="glass-impact-flash"></div>
+    <canvas id="glassCanvas"></canvas>
+  </div>
+
+  <!-- Dedicated Two-Stage Circular Wipe Page Transition Overlay (Black -> White) -->
+  <div id="pageTransitionOverlay" class="page-transition-overlay page-circular-overlay" aria-hidden="true">
+    <div class="circle-layer circle-black circular-layer-black"></div>
+    <div class="circle-layer circle-white circular-layer-white"></div>
+  </div>
+
+  <!-- Subtle Grain & Film Texture Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="vignette-overlay" aria-hidden="true"></div>
+
+  <!-- Main Hero Screen -->
+  <main class="hero-stage" id="home">
+
+    <!-- Top Navigation -->
+    <header class="top-nav" id="top-nav">
+      <div class="brand-identity">
+        <svg class="brand-logo" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo">
+          <!-- Isometric 3D Wireframe Cube/Hexagon -->
+          <polygon points="20,3 36,12 36,30 20,39 4,30 4,12" stroke="#FFFFFF" stroke-width="1.75"
+            stroke-linejoin="round" fill="none" />
+          <line x1="20" y1="3" x2="20" y2="21" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" />
+          <line x1="20" y1="21" x2="36" y2="30" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" />
+          <line x1="20" y1="21" x2="4" y2="30" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" />
+          <!-- Inner geometric element -->
+          <polygon points="20,10 28,15 28,24 20,29 12,24 12,15" stroke="rgba(255,255,255,0.4)" stroke-width="1.2"
+            fill="none" />
+        </svg>
+        <span class="brand-name">JATIN. DIGITAL</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-item active">HOME</a>
+        <a href="#about" class="nav-item">ABOUT</a>
+        <a href="#work" class="nav-item">WORK</a>
+        <a href="#contact" class="nav-item">CONTACT</a>
+      </nav>
+    </header>
+
+    <!-- Navigation Spacer to guarantee identical hero-stage coordinates -->
+    <div class="top-nav-spacer" aria-hidden="true"></div>
+
+    <!-- Center Cinematic Portrait -->
+    <div class="portrait-container" id="portrait-container">
+      <div class="portrait-wrapper">
+        <img src="assets/portrait.jpg" alt="Portrait of Jatin" class="portrait-img" id="portrait-img" loading="eager" fetchpriority="high" decoding="sync">
+        <div class="portrait-fade-left"></div>
+        <div class="portrait-fade-right"></div>
+        <div class="portrait-fade-bottom"></div>
+        <div class="portrait-fade-top"></div>
+        <div class="portrait-vignette"></div>
+      </div>
+    </div>
+
+    <!-- Hero Content Layout -->
+    <div class="hero-content">
+
+      <!-- Left: Massive Name Typography -->
+      <section class="left-hero">
+        <h1 class="hero-name" id="hero-name" aria-label="JATIN">
+          <span class="hero-letter" data-letter="J">J</span><span class="hero-letter" data-letter="A">A</span><span class="hero-letter" data-letter="T">T</span><span class="hero-letter" data-letter="I">I</span><span class="hero-letter" data-letter="N">N</span>
+        </h1>
+      </section>
+
+      <!-- Right: Editorial Serif Headline -->
+      <section class="right-hero">
+        <div class="headline-block">
+          <h2 class="hero-headline">
+            Creating<br>
+            Digital Experiences<br>
+            That Feel Alive.
+          </h2>
+          <div class="headline-divider" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- Bottom-Left: Description Text -->
+      <footer class="bottom-left-desc">
+        <p class="desc-text">
+          Turning creative ideas into impactful visuals and high-quality web experiences.
+        </p>
+      </footer>
+
+    </div>
+
+  </main>
+
+  <!-- =====================================================================
+       Section 02: Services / What I Create
+       ===================================================================== -->
+  <section class="services-stage" id="about">
+    <div class="services-content-wrapper">
+
+      <!-- Introduction Header -->
+      <header class="services-intro-header">
+        <div class="section-label-row">
+          <span class="section-badge">01 — WHAT I CREATE</span>
+        </div>
+        
+        <div class="services-title-grid">
+          <div class="title-col">
+            <h2 class="services-headline">
+              Ideas into<br>
+              <span class="editorial-italic">digital experiences.</span>
+            </h2>
+          </div>
+          
+          <div class="desc-col">
+            <p class="services-lead-text">
+              From thoughtful software to striking visuals, I turn creative ideas into digital experiences.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Stacked Overlapping Service Cards Container -->
+      <div class="cards-stack-container" id="work">
+
+        <!-- CARD 01 — SOFTWARE & WEB DEVELOPMENT -->
+        <article class="service-card card-01" data-index="1">
+          <div class="card-inner">
+            <div class="card-top-bar">
+              <span class="card-category-tag">01 / SOFTWARE & WEB DEVELOPMENT</span>
+              <span class="card-number">01</span>
+            </div>
+
+            <div class="card-body-grid">
+              <!-- Custom Illustration -->
+              <div class="card-visual-col">
+                <div class="visual-canvas canvas-software">
+                  <svg class="service-illustration" viewBox="0 0 440 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="20" width="400" height="240" rx="16" fill="#070709" stroke="#29292E" stroke-width="1.2" />
+                    <line x1="20" y1="58" x2="420" y2="58" stroke="#1F1F24" stroke-width="1" />
+                    <circle cx="44" cy="39" r="4.5" fill="#44444A" />
+                    <circle cx="62" cy="39" r="4.5" fill="#2C2C32" />
+                    <circle cx="80" cy="39" r="4.5" fill="#2C2C32" />
+                    <rect x="110" y="28" width="105" height="22" rx="6" fill="#141418" stroke="#29292E" stroke-width="0.8" />
+                    <text x="124" y="43" fill="#A0A0A5" font-family="monospace" font-size="10">App.tsx</text>
+                    <!-- Glowing Code Bracket with subtle deep crimson -->
+                    <g class="anim-code-brackets" stroke="#F5F5F5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline class="anim-bracket-left" points="145,110 115,135 145,160" />
+                      <line class="anim-code-slash" x1="175" y1="100" x2="155" y2="170" stroke="#8B1020" stroke-width="2" />
+                      <polyline class="anim-bracket-right" points="185,110 215,135 185,160" />
+                    </g>
+                    <!-- Syntax Lines -->
+                    <line class="anim-syntax-line anim-line-crimson" x1="50" y1="88" x2="130" y2="88" stroke="#8B1020" stroke-width="2.5" stroke-linecap="round" />
+                    <line class="anim-syntax-line anim-line-dim1" x1="145" y1="88" x2="260" y2="88" stroke="#2E2E36" stroke-width="2.5" stroke-linecap="round" />
+                    <line class="anim-syntax-line anim-line-dim2" x1="70" y1="195" x2="190" y2="195" stroke="#3A3A44" stroke-width="2.5" stroke-linecap="round" />
+                    <line class="anim-syntax-line anim-line-dim3" x1="205" y1="195" x2="310" y2="195" stroke="#24242C" stroke-width="2.5" stroke-linecap="round" />
+                    <line class="anim-syntax-line anim-line-dim4" x1="50" y1="225" x2="120" y2="225" stroke="#3A3A44" stroke-width="2.5" stroke-linecap="round" />
+                    <!-- UI Preview Panel inside IDE -->
+                    <rect x="245" y="85" width="155" height="115" rx="10" fill="#0D0D10" stroke="#29292E" stroke-width="1" />
+                    <rect x="264" y="105" width="60" height="7" rx="3.5" fill="#555560" />
+                    <rect x="264" y="122" width="115" height="5" rx="2.5" fill="#24242C" />
+                    <rect x="264" y="134" width="90" height="5" rx="2.5" fill="#24242C" />
+                    <g class="anim-launch-btn">
+                      <rect class="anim-launch-rect" x="264" y="156" width="75" height="24" rx="6" fill="#8B1020" />
+                      <text x="280" y="172" fill="#F5F5F5" font-family="'Inter', sans-serif" font-size="10" font-weight="600">Launch</text>
+                    </g>
+                    <!-- Modern Designer Arrowhead Cursor (matching reference video) -->
+                    <g transform="translate(308, 166)">
+                      <g class="anim-tech-cursor">
+                        <path class="anim-cursor-body" d="M0,0 L18,9 L10.5,12 L6.5,20 Z" fill="#FFFFFF" stroke="#050505" stroke-width="1.3" stroke-linejoin="round" />
+                        <path class="anim-cursor-sparkle" d="M22,18 L23,14 L24,18 L28,19 L24,20 L23,24 L22,20 L18,19 Z" fill="#FFFFFF" />
+                      </g>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Information & Action -->
+              <div class="card-info-col">
+                <h3 class="card-title">Software & Web Development</h3>
+                <p class="card-tagline">“Digital experiences designed for a better tomorrow.”</p>
+                
+                <div class="card-tags-list">
+                  <span class="card-tag">Websites</span>
+                  <span class="card-tag">Web Apps</span>
+                  <span class="card-tag">Custom Software</span>
+                  <span class="card-tag">Responsive UI</span>
+                </div>
+
+                <p class="card-desc">
+                  Digital experiences designed with purpose, built for performance, and made to work beautifully across devices.
+                </p>
+
+                <div class="card-action-wrap">
+                  <a href="#contact" class="card-action-link">
+                    <span>Explore Web Projects</span>
+                    <span class="action-arrow">↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 02 — GRAPHIC DESIGN & BRAND IDENTITY -->
+        <article class="service-card card-02" data-index="2">
+          <div class="card-inner">
+            <div class="card-top-bar">
+              <span class="card-category-tag">02 / GRAPHIC DESIGN & BRAND IDENTITY</span>
+              <span class="card-number">02</span>
+            </div>
+
+            <div class="card-body-grid">
+              <!-- Custom Illustration -->
+              <div class="card-visual-col">
+                <div class="visual-canvas canvas-graphics">
+                  <svg class="service-illustration" viewBox="0 0 440 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="20" width="400" height="240" rx="16" fill="#070709" stroke="#29292E" stroke-width="1.2" />
+                    <!-- Grid Lines -->
+                    <line x1="80" y1="20" x2="80" y2="260" stroke="#18181E" stroke-dasharray="3 3" />
+                    <line x1="280" y1="20" x2="280" y2="260" stroke="#18181E" stroke-dasharray="3 3" />
+                    <line x1="20" y1="140" x2="420" y2="140" stroke="#18181E" stroke-dasharray="3 3" />
+                    <!-- Editorial Typography "Aa" -->
+                    <text class="anim-editorial-aa" x="50" y="155" fill="#F5F5F5" font-family="'Cormorant Garamond', Georgia, serif" font-size="96" font-weight="300" letter-spacing="-2">Aa</text>
+                    <!-- Geometric Art & Palette -->
+                    <circle class="anim-geo-circle" cx="215" cy="85" r="32" fill="none" stroke="#29292E" stroke-width="1.5" />
+                    <rect class="anim-geo-rect" x="185" y="150" width="60" height="60" rx="8" fill="#101014" stroke="#29292E" stroke-width="1.5" />
+                    <!-- Restrained Crimson Accent Indicator with Pulse Ripple -->
+                    <circle class="anim-crimson-ripple" cx="215" cy="85" r="14" fill="none" stroke="#8B1020" stroke-width="1.2" />
+                    <circle class="anim-crimson-dot" cx="215" cy="85" r="6" fill="#8B1020" filter="drop-shadow(0 0 8px rgba(139,16,32,0.6))" />
+                    <!-- Bezier Curve with Pen Anchor -->
+                    <path class="anim-bezier-curve" d="M 120 200 C 180 230, 260 160, 340 190" stroke="#50505A" stroke-width="2" fill="none" />
+                    <circle class="anim-bezier-node node-start" cx="120" cy="200" r="4.5" fill="#F5F5F5" />
+                    <circle class="anim-bezier-node node-mid" cx="260" cy="160" r="5" fill="#8B1020" />
+                    <circle class="anim-bezier-node node-end" cx="340" cy="190" r="4.5" fill="#F5F5F5" />
+                    <!-- Color Swatches -->
+                    <g class="anim-swatches-group" transform="translate(285, 60)">
+                      <rect class="anim-swatch swatch-dark" x="0" y="0" width="22" height="22" rx="4" fill="#050505" stroke="#29292E" />
+                      <rect class="anim-swatch swatch-mid" x="28" y="0" width="22" height="22" rx="4" fill="#1C1C24" stroke="#29292E" />
+                      <rect class="anim-swatch swatch-crimson" x="56" y="0" width="22" height="22" rx="4" fill="#8B1020" />
+                      <rect class="anim-swatch swatch-light" x="84" y="0" width="22" height="22" rx="4" fill="#F5F5F5" />
+                    </g>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Information & Action -->
+              <div class="card-info-col">
+                <h3 class="card-title">Graphic Design & Brand Identity</h3>
+                <p class="card-tagline">“Visuals that speak without words.”</p>
+                
+                <div class="card-tags-list">
+                  <span class="card-tag">Brand Identity</span>
+                  <span class="card-tag">Posters</span>
+                  <span class="card-tag">Visual Art</span>
+                  <span class="card-tag">Typography</span>
+                </div>
+
+                <p class="card-desc">
+                  Distinctive posters, brand identities, typography systems, and creative visual stories that leave a lasting mark.
+                </p>
+
+                <div class="card-action-wrap">
+                  <a href="#contact" class="card-action-link">
+                    <span>Explore Visual Work</span>
+                    <span class="action-arrow">↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 03 — VIDEO EDITING & MOTION -->
+        <article class="service-card card-03" data-index="3">
+          <div class="card-inner">
+            <div class="card-top-bar">
+              <span class="card-category-tag">03 / VIDEO EDITING & MOTION</span>
+              <span class="card-number">03</span>
+            </div>
+
+            <div class="card-body-grid">
+              <!-- Custom Illustration -->
+              <div class="card-visual-col">
+                <div class="visual-canvas canvas-video">
+                  <svg class="service-illustration" viewBox="0 0 440 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="20" width="400" height="240" rx="16" fill="#070709" stroke="#29292E" stroke-width="1.2" />
+                    <!-- REC indicator -->
+                    <circle cx="48" cy="42" r="5" fill="#8B1020" class="rec-pulse-dot" />
+                    <text x="60" y="46" fill="#F5F5F5" font-family="'Inter', sans-serif" font-size="10" font-weight="600" letter-spacing="1">REC</text>
+                    <text class="anim-timecode" x="325" y="46" fill="#A0A0A5" font-family="monospace" font-size="11">00:04:18:24</text>
+                    <!-- 16:9 Cinema Viewport -->
+                    <rect class="anim-cinema-viewport" x="50" y="65" width="340" height="110" rx="8" fill="#030304" stroke="#29292E" />
+                    <!-- Center Play Triangle with interactive hover -->
+                    <g class="anim-play-btn-group">
+                      <circle class="anim-play-circle" cx="220" cy="120" r="24" fill="#141418" stroke="#29292E" />
+                      <polygon class="anim-play-triangle" points="214,110 232,120 214,130" fill="#F5F5F5" />
+                    </g>
+                    <!-- Timeline Tracks -->
+                    <rect x="50" y="190" width="340" height="48" rx="6" fill="#0D0D10" stroke="#1F1F24" />
+                    <rect class="anim-track-clip track-1" x="60" y="196" width="70" height="16" rx="3" fill="#202028" />
+                    <rect class="anim-track-clip track-2" x="135" y="196" width="110" height="16" rx="3" fill="#2C2C38" />
+                    <rect class="anim-track-clip track-3" x="250" y="196" width="80" height="16" rx="3" fill="#1C1C24" />
+                    <!-- Audio Waveform -->
+                    <path class="anim-waveform" d="M 60 224 Q 75 216 90 224 T 120 224 T 150 218 T 180 224 T 210 228 T 240 222 T 270 224 T 300 218 T 330 224" stroke="#444450" stroke-width="1.5" fill="none" />
+                    <!-- Playhead with Deep Crimson Accent -->
+                    <g class="anim-playhead-group">
+                      <line x1="0" y1="182" x2="0" y2="242" stroke="#8B1020" stroke-width="2" />
+                      <polygon points="-5,182 5,182 0,190" fill="#8B1020" />
+                    </g>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Information & Action -->
+              <div class="card-info-col">
+                <h3 class="card-title">Video Editing & Motion</h3>
+                <p class="card-tagline">“Every frame tells a story.”</p>
+                
+                <div class="card-tags-list">
+                  <span class="card-tag">Cinematic Edits</span>
+                  <span class="card-tag">Transitions</span>
+                  <span class="card-tag">Color Grading</span>
+                  <span class="card-tag">Motion Stories</span>
+                </div>
+
+                <p class="card-desc">
+                  Cinematic edits, engaging transitions, and carefully crafted motion visuals that bring stories to life.
+                </p>
+
+                <div class="card-action-wrap">
+                  <a href="#contact" class="card-action-link">
+                    <span>Watch My Edits</span>
+                    <span class="action-arrow">↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 04 — DIGITAL MARKETING -->
+        <article class="service-card card-04" data-index="4">
+          <div class="card-inner">
+            <div class="card-top-bar">
+              <span class="card-category-tag">04 / DIGITAL MARKETING</span>
+              <span class="card-number">04</span>
+            </div>
+
+            <div class="card-body-grid">
+              <!-- Custom Illustration -->
+              <div class="card-visual-col">
+                <div class="visual-canvas canvas-marketing">
+                  <svg class="service-illustration" viewBox="0 0 440 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="20" width="400" height="240" rx="16" fill="#070709" stroke="#29292E" stroke-width="1.2" />
+                    <!-- Radar / Target -->
+                    <circle class="anim-radar-ring outer" cx="120" cy="140" r="55" stroke="#18181E" stroke-width="1" />
+                    <circle class="anim-radar-ring inner" cx="120" cy="140" r="30" stroke="#18181E" stroke-width="1" />
+                    <line x1="120" y1="70" x2="120" y2="210" stroke="#18181E" />
+                    <line x1="50" y1="140" x2="190" y2="140" stroke="#18181E" />
+                    <!-- Radar Sweep Line -->
+                    <line class="anim-radar-sweep" x1="120" y1="140" x2="120" y2="85" stroke="#8B1020" stroke-width="1.5" stroke-linecap="round" opacity="0.8" />
+                    <!-- Reach Metric Pill -->
+                    <g class="anim-metric-badge">
+                      <rect x="45" y="45" width="112" height="26" rx="6" fill="#141418" stroke="#29292E" />
+                      <text x="56" y="62" fill="#F5F5F5" font-family="'Inter', sans-serif" font-size="10" font-weight="600">+310% REACH</text>
+                    </g>
+                    <!-- Exponential Curve -->
+                    <path class="anim-growth-curve" d="M 70 200 C 130 195, 170 170, 220 135 C 270 100, 310 80, 370 50" stroke="#F5F5F5" stroke-width="2.5" stroke-linecap="round" fill="none" />
+                    <!-- Data Points -->
+                    <circle class="anim-curve-node" cx="70" cy="200" r="4" fill="#F5F5F5" />
+                    <circle class="anim-curve-node" cx="170" cy="170" r="4" fill="#F5F5F5" />
+                    <circle class="anim-curve-node" cx="260" cy="108" r="4" fill="#F5F5F5" />
+                    <!-- Peak Crimson Pulse Beacon -->
+                    <circle class="anim-peak-beacon" cx="370" cy="50" r="14" fill="none" stroke="#8B1020" stroke-width="1.2" />
+                    <circle class="anim-peak-dot" cx="370" cy="50" r="6" fill="#8B1020" filter="drop-shadow(0 0 8px rgba(139,16,32,0.8))" />
+                    <!-- Trend Bar Pillars -->
+                    <rect class="anim-trend-bar bar-1" x="280" y="160" width="18" height="60" rx="4" fill="#181820" />
+                    <rect class="anim-trend-bar bar-2" x="310" y="130" width="18" height="90" rx="4" fill="#242430" />
+                    <rect class="anim-trend-bar bar-3" x="340" y="100" width="18" height="120" rx="4" fill="#343444" />
+                    <rect class="anim-trend-bar bar-crimson" x="370" y="65" width="18" height="155" rx="4" fill="#8B1020" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Information & Action -->
+              <div class="card-info-col">
+                <h3 class="card-title">Digital Marketing</h3>
+                <p class="card-tagline">“Strategies that connect brands with people.”</p>
+                
+                <div class="card-tags-list">
+                  <span class="card-tag">Content Strategy</span>
+                  <span class="card-tag">Brand Growth</span>
+                  <span class="card-tag">Campaigns</span>
+                  <span class="card-tag">Audience Reach</span>
+                </div>
+
+                <p class="card-desc">
+                  Creative digital content and thoughtful strategies designed to help brands connect with their audiences.
+                </p>
+
+                <div class="card-action-wrap">
+                  <a href="#contact" class="card-action-link">
+                    <span>Explore Marketing Work</span>
+                    <span class="action-arrow">↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <!-- End Cards Stack Container -->
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       Site Footer / Contact Section
+       ===================================================================== -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <span class="footer-label">02 — INITIATE COLLABORATION</span>
+        <h2 class="footer-headline">
+          Let’s create something<br>
+          <span class="editorial-italic">alive together.</span>
+        </h2>
+        <div class="footer-cta-row">
+          <a href="mailto:hello@jatindigital.com" class="footer-email-btn">
+            <span>hello@jatindigital.com</span>
+            <span class="action-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-brand">
+          <span class="footer-logo-text">JATIN. DIGITAL</span>
+          <span class="footer-copy">© 2026 JATIN. All rights reserved.</span>
+        </div>
+        <div class="footer-links">
+          <a href="#home" class="back-to-top">Back to top ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=4.0"></script>
+  <script>
+    // Dedicated Two-Stage Circular Wipe Transition Controller (Black -> White -> Second Page)
+    (function initTwoStageCircularTransition() {
+      let isTransitioning = false;
+
+      function triggerCircularTransition(targetEl, targetHref) {
+        if (!targetEl) return;
+        const overlay = document.getElementById('pageTransitionOverlay') || document.getElementById('pageCircularOverlay');
+        if (!overlay) {
+          targetEl.scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+
+        if (isTransitioning) return; // Prevent double-clicks
+        isTransitioning = true;
+
+        // Cleanly dismiss glass shatter intro if user clicked early
+        const glassOverlay = document.getElementById('glassIntroOverlay');
+        if (glassOverlay) {
+          glassOverlay.classList.add('shatter-done');
+          glassOverlay.style.display = 'none';
+          document.body.classList.remove('glass-intro-active');
+          document.body.classList.add('cinematic-intro');
+        }
+
+        const blackCircle = overlay.querySelector('.circle-black') || overlay.querySelector('.circular-layer-black');
+        const whiteCircle = overlay.querySelector('.circle-white') || overlay.querySelector('.circular-layer-white');
+
+        // Reset classes and force DOM reflow
+        overlay.className = 'page-transition-overlay page-circular-overlay';
+        if (blackCircle) {
+          blackCircle.style.animation = 'none';
+          void blackCircle.offsetWidth;
+          blackCircle.style.animation = '';
+        }
+        if (whiteCircle) {
+          whiteCircle.style.animation = 'none';
+          void whiteCircle.offsetWidth;
+          whiteCircle.style.animation = '';
+        }
+
+        // Lock scrolling during transition to avoid jumps
+        const blockScroll = (e) => e.preventDefault();
+        window.addEventListener('wheel', blockScroll, { passive: false });
+        window.addEventListener('touchmove', blockScroll, { passive: false });
+
+        // STAGE 1: Small black circle appears at center and expands to cover viewport (600ms)
+        overlay.classList.add('active', 'is-active', 'anim-black', 'stage-black');
+
+        // At 600ms: Screen is 100% black. Switch page underneath.
+        setTimeout(() => {
+          // Move viewport to target section instantaneously while hidden behind black
+          document.documentElement.style.scrollBehavior = 'auto';
+          targetEl.scrollIntoView(true);
+          document.documentElement.style.scrollBehavior = '';
+
+          // Update active navigation item
+          const navItems = document.querySelectorAll('.nav-item');
+          navItems.forEach((nav) => {
+            if (nav.getAttribute('href') === targetHref) {
+              nav.classList.add('active');
+            } else {
+              nav.classList.remove('active');
+            }
+          });
+
+          // Trigger target section heading & content stagger animation
+          const servicesStage = document.querySelector('.services-stage');
+          if (servicesStage && (targetHref === '#about' || targetHref === '#work')) {
+            servicesStage.classList.remove('reveal-stagger');
+            void servicesStage.offsetWidth;
+            servicesStage.classList.add('reveal-stagger');
+            setTimeout(() => servicesStage.classList.remove('reveal-stagger'), 1400);
+          }
+
+          // STAGE 2: White circle appears from center and expands outward (650ms)
+          overlay.classList.remove('anim-black', 'stage-black');
+          overlay.classList.add('anim-white', 'stage-white');
+
+          // Dissolve overlay seamlessly into second page
+          setTimeout(() => {
+            overlay.classList.add('anim-fade-out', 'fade-finish');
+          }, 450);
+
+          // Finish transition (total ~1.25s)
+          setTimeout(() => {
+            overlay.className = 'page-transition-overlay page-circular-overlay';
+            window.removeEventListener('wheel', blockScroll);
+            window.removeEventListener('touchmove', blockScroll);
+            isTransitioning = false;
+          }, 650);
+        }, 600);
+      }
+
+      function attachHandlers() {
+        const links = document.querySelectorAll('a[href^="#"]');
+        links.forEach((link) => {
+          link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            if (!href || href === '#') return;
+            const target = document.querySelector(href);
+            if (!target) return;
+            e.preventDefault();
+            e.stopPropagation();
+            triggerCircularTransition(target, href);
+          }, true); // Use capture phase so nothing can intercept or block it
+        });
+
+        const brand = document.querySelector('.brand-identity');
+        if (brand) {
+          brand.addEventListener('click', (e) => {
+            const home = document.getElementById('home');
+            if (home) {
+              e.preventDefault();
+              e.stopPropagation();
+              triggerCircularTransition(home, '#home');
+            }
+          }, true);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', attachHandlers);
+      } else {
+        attachHandlers();
+      }
+
+      window.performCircularTransition = triggerCircularTransition;
+    })();
+  </script>
+</body>
+
+</html>
